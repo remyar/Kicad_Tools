@@ -48,4 +48,12 @@ export default {
             throw err
         }
     },
+    writeFile: async (_filepath, _data) => {
+        try {
+            let response = await window.electron.ipcRenderer.invoke("api.application.writeFile", { filepath: _filepath, data: _data });
+            return { writeFile: response };
+        } catch (err) {
+            throw err;
+        }
+    }
 }

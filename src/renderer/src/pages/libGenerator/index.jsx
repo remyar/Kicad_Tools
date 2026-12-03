@@ -221,11 +221,17 @@ function LibGeneratorPage(props) {
                     icon={<SaveIcon />}
                     tooltipTitle={'Save Kicad 6.x'}
                     onClick={async () => {
-                        dispatch(actions.application.setApplicationBusy(true));
+                        await dispatch(actions.application.setApplicationBusy(true));
                         try {
                             let filename = (await actions.application.getFilenameForSave('.kicad_sym'))?.getFilenameForSave;
                             if (filename.canceled == false) {
                                 filename.name = filename.filePath.replace(/^.*[\\\/]/, '');
+
+                                let librarie6File = (await actions.kicad6.generateLibrarie(components , filename.name.replace('.kicad_sym', '')))?.librarieContent;
+                                await actions.application.writeFile(filename.filePath, librarie6File);
+
+                                let footprints = (await actions.kicad6.generateFootprints(components , filename.name.replace('.kicad_sym', '')))?.footprints;
+
                                 /*let librarie6File = (await props.dispatch(actions.kicad6.generateLibrarie(components, filename.name.replace('.kicad_sym', '')))).librarieContent;
                                 await props.dispatch(actions.electron.writeFile(filename.filePath, librarie6File));
 
