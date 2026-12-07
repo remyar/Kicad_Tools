@@ -20,5 +20,14 @@ export default {
                 reject(err);
             }
         });
+    },
+    Get3DModel: async (cad_data) => {
+        return new Promise(async (resolve, reject) => {
+            try {
+                resolve(cad_data);
+            } catch (err) {
+                reject(err);
+            }
+        });
     }
 }

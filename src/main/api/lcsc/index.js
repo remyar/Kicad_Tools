@@ -34,8 +34,7 @@ export default {
             const cadUrl = `https://easyeda.com/api/products/${component.component.lcscPartNumber}/components?version=6.5.44`;
             let res = await middleware.fetch.Get(cadUrl);
             let js = JSON.parse(res);
-            if ( js.success == true )
-            {
+            if (js.success == true) {
                 let _res = await middleware.easyeda.GetSymbol(js.result);
                 symbol = _res;
             }
@@ -44,14 +43,13 @@ export default {
             throw err;
         }
     },
-    getFootprint : async (component, mainWindow, middleware) => { 
+    getFootprint: async (component, mainWindow, middleware) => {
         try {
             let footprint = undefined;
             const cadUrl = `https://easyeda.com/api/products/${component.component.lcscPartNumber}/components?version=6.5.44`;
             let res = await middleware.fetch.Get(cadUrl);
             let js = JSON.parse(res);
-            if ( js.success == true )
-            {
+            if (js.success == true) {
                 let _res = await middleware.easyeda.GetFootprint(js.result);
                 footprint = _res;
             }
@@ -60,14 +58,17 @@ export default {
             throw err;
         }
     },
-    get3DModel : async (component, mainWindow, middleware) => { 
+    get3DModel: async (component, mainWindow, middleware) => {
         try {
-            const cadUrl = "https://easyeda.com/analyzer/api/3dmodel/" + component.footprint.model_3d.uuid;
+            const cadUrl = "https://easyeda.com/analyzer/api/3dmodel/" + component.component.footprint.model_3d.uuid;
             let res = await middleware.fetch.Get(cadUrl);
-            
-            component.footprint.model_3d.raw_obj = res;
 
-            return footprint;
+            component.component.footprint.model_3d.raw_obj = res;
+
+            if (res != undefined) {
+                let _res = await middleware.easyeda.Get3DModel(component.component.footprint.model_3d.raw_obj);
+            }
+            return _res;
         } catch (err) {
             throw err;
         }
