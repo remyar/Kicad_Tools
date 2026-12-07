@@ -60,4 +60,16 @@ export default {
             throw err;
         }
     },
+    get3DModel : async (component, mainWindow, middleware) => { 
+        try {
+            const cadUrl = "https://easyeda.com/analyzer/api/3dmodel/" + component.footprint.model_3d.uuid;
+            let res = await middleware.fetch.Get(cadUrl);
+            
+            component.footprint.model_3d.raw_obj = res;
+
+            return footprint;
+        } catch (err) {
+            throw err;
+        }
+    }
 }

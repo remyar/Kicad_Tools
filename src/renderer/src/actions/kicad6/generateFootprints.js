@@ -7,7 +7,7 @@ export default async (components, librarieName) => {
             if (component?.isAlreadyLibraire && (component?.isAlreadyLibraire == true)) {
 
             } else {
-                let result = await window.electron.ipcRenderer.invoke("api.kicad6.getFootprint", { component: component, librarieName: librarieName });
+                let result = await window.electron.ipcRenderer.invoke("api.kicad6.GetFootprint", { component: component, librarieName: librarieName });
 
               //  let footprint = await utils.kicad6.getFootprint(component, librarieName);
                 footprints.push({ name: component.footprint.info.name, footprint: result });

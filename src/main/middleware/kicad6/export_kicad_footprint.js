@@ -157,7 +157,7 @@ export function compute_arc(start_x, start_y, radius_x, radius_y, angle, large_a
 
 
 
-export class ExporterFootprintKicad {
+export default class ExporterFootprintKicad {
     input = {};
     version = 6;
     output = {};

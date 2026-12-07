@@ -21,5 +21,40 @@ export default {
                 reject(err);
             }
         });
+    },
+    GetFootprint: async (_component, mainWindow, middleware) => {
+        return new Promise(async (resolve, reject) => {
+            let component = _component.component;
+            let librarieName = _component.librarieName;
+            try {
+
+                const cadUrl = `https://easyeda.com/api/products/${component.lcscPartNumber}/components?version=6.5.44`;
+                let res = await middleware.fetch.Get(cadUrl);
+                let js = JSON.parse(res);
+                if (js.success == true) {
+                    let _res = await middleware.easyeda.GetFootprint(js.result);
+                    footprint = _res;
+                }
+
+                let exporter = new middleware.kicad6.ExporterFootprintKicad(footprint);
+                let kicad_footprint_lib = exporter.export(false, librarieName);
+                resolve(
+                    kicad_footprint_lib
+                );
+            } catch (err) {
+                reject(err);
+            }
+        });
+    },
+    Get3DModel: async (_component, mainWindow, middleware) => {
+        return new Promise(async (resolve, reject) => {
+            let component = _component.component;
+            let librarieName = _component.librarieName;
+            try {
+                
+            } catch (err) {
+                reject(err);
+            }
+        });
     }
 }

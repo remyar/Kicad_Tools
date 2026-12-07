@@ -87,6 +87,9 @@ function LibGeneratorPage(props) {
                                 _component.hasFootprint = true;
                                 _component.footprint = _footprint;
                             }
+
+                            await actions.lcsc.get3DModel(_component)
+
                             setComponents([...components, _component])
 
                         } catch (err) {
@@ -231,15 +234,12 @@ function LibGeneratorPage(props) {
                                 await actions.application.writeFile(filename.filePath, librarie6File);
 
                                 let footprints = (await actions.kicad6.generateFootprints(components , filename.name.replace('.kicad_sym', '')))?.footprints;
-
-                                /*let librarie6File = (await props.dispatch(actions.kicad6.generateLibrarie(components, filename.name.replace('.kicad_sym', '')))).librarieContent;
-                                await props.dispatch(actions.electron.writeFile(filename.filePath, librarie6File));
-
-                                let footprints = (await props.dispatch(actions.kicad6.generateFootprints(components, filename.name.replace('.kicad_sym', '')))).footprints;
                                 for (let footprint of footprints) {
-                                    await props.dispatch(actions.electron.writeFile(filename.filePath.replace('.kicad_sym', '.pretty') + path.sep + footprint.name + '.kicad_mod', footprint.footprint));
+                                    await actions.application.writeFile(filename.filePath.replace('.kicad_sym', '.pretty') + '\\' + footprint.name + '.kicad_mod', footprint.footprint);
                                 }
 
+                                let models3d = (await actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))?.models3d;
+                                /*
                                 let models3d = (await props.dispatch(actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))).models3d;
                                 for (let model3d of models3d) {
                                     await props.dispatch(actions.electron.writeFile(filename.filePath.replace('.kicad_sym', '.3dshapes') + path.sep + model3d.name + '.wrl', model3d.model3d));

@@ -11,4 +11,11 @@ export default {
         let result = await window.electron.ipcRenderer.invoke("api.lcsc.getFootprint", { component: component });
         return { footprint: result }
     },
+    get3DModel: async (component) => {
+        let result = await window.electron.ipcRenderer.invoke("api.lcsc.get3DModel", { component: component });
+        return {
+            
+            model3d : result,
+        }
+    }
 }
