@@ -88,8 +88,12 @@ function LibGeneratorPage(props) {
                                 _component.footprint = _footprint;
                             }
 
-                            await actions.lcsc.get3DModel(_component)
-
+                            let model = await actions.lcsc.get3DModel(_component)
+                            if ( model != undefined) {
+                                _component.has3dModel = true;
+                                _component.model_3d = model.model_3d;
+                             //   _component.wrl = models.wrl;
+                            }
                             setComponents([...components, _component])
 
                         } catch (err) {
@@ -239,6 +243,9 @@ function LibGeneratorPage(props) {
                                 }
 
                                 let models3d = (await actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))?.models3d;
+                                for (let model3d of models3d) {
+
+                                }
                                 /*
                                 let models3d = (await props.dispatch(actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))).models3d;
                                 for (let model3d of models3d) {

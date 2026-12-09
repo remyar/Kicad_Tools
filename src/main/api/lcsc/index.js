@@ -64,9 +64,9 @@ export default {
             let res = await middleware.fetch.Get(cadUrl);
 
             component.component.footprint.model_3d.raw_obj = res;
-
+            let _res = undefined;
             if (res != undefined) {
-                let _res = await middleware.easyeda.Get3DModel(component.component.footprint.model_3d.raw_obj);
+                _res = await middleware.easyeda.Get3DModel(component.component.footprint.model_3d.raw_obj);
             }
             return _res;
         } catch (err) {

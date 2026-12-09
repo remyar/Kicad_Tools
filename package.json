@@ -52,7 +52,7 @@
   "devDependencies": {
     "@electron-toolkit/preload": "^3.0.2",
     "@vitejs/plugin-react": "^6.3.1",
-    "electron": "^45.6.1",
+    "electron": "^45.6.2",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "react": "^19.3.1",
@@ -81,7 +81,7 @@
     "modbus-serial": "^8.0.25",
     "mssql": "^12.8.4",
     "ni-visa": "^0.0.2",
-    "node-html-parser": "^9.0.15",
+    "node-html-parser": "^9.0.17",
     "octokit": "^5.0.7",
     "public-ip": "^8.0.0",
     "react-datepicker": "^9.1.0",
