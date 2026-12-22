@@ -7,10 +7,8 @@ export default async (components, librarieName) => {
             if (component?.isAlreadyLibraire && (component?.isAlreadyLibraire == true)) {
 
             } else {
-                let result = await window.electron.ipcRenderer.invoke("api.kicad6.Get3DModel", { component: component, librarieName: librarieName });
-
-
-                models3d.push({ name: component.footprint.model_3d.name, model3d: model3d });
+                //let result = await window.electron.ipcRenderer.invoke("api.kicad6.Get3DModel", { component: component, librarieName: librarieName });
+                models3d.push({ name: component.footprint.model_3d.name, model3d: component.model3d });
             }
         }
 

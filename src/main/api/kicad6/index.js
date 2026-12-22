@@ -51,7 +51,11 @@ export default {
             let component = _component.component;
             let librarieName = _component.librarieName;
             try {
-                
+                let exporter = new middleware.kicad6.Exporter3dModelKicad(_.cloneDeep(component.model3d));
+                let kicad_3d_model = exporter.export();
+                resolve(
+                    kicad_3d_model
+                );
             } catch (err) {
                 reject(err);
             }

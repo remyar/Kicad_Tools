@@ -58,7 +58,7 @@ export default {
             throw err;
         }
     },
-    get3DModel: async (component, mainWindow, middleware) => {
+    get3DModelWRML: async (component, mainWindow, middleware) => {
         try {
             const cadUrl = "https://easyeda.com/analyzer/api/3dmodel/" + component.component.footprint.model_3d.uuid;
             let res = await middleware.fetch.Get(cadUrl);
@@ -72,5 +72,19 @@ export default {
         } catch (err) {
             throw err;
         }
+    },
+    get3DModelSTEP: async (component, mainWindow, middleware) => {
+        try {
+            const cadUrl = "https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/" + component.component.footprint.model_3d.uuid;
+            let res = await middleware.fetch.Get(cadUrl);
+
+            component.component.footprint.model_3d.step = res;
+           
+            return res;
+        } catch (err) {
+            throw err;
+        }
     }
+
+
 }

@@ -91,7 +91,7 @@ function LibGeneratorPage(props) {
                             let model = await actions.lcsc.get3DModel(_component)
                             if ( model != undefined) {
                                 _component.has3dModel = true;
-                                _component.model_3d = model.model_3d;
+                                _component.model3d = model.model3d;
                              //   _component.wrl = models.wrl;
                             }
                             setComponents([...components, _component])
@@ -244,14 +244,10 @@ function LibGeneratorPage(props) {
 
                                 let models3d = (await actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))?.models3d;
                                 for (let model3d of models3d) {
+                                    await actions.application.writeFile(filename.filePath.replace('.kicad_sym', '.3dshapes') + '\\' + model3d.name + '.step', model3d.model3d);
+                                }
 
-                                }
-                                /*
-                                let models3d = (await props.dispatch(actions.kicad6.generate3DModels(components, filename.name.replace('.kicad_sym', '')))).models3d;
-                                for (let model3d of models3d) {
-                                    await props.dispatch(actions.electron.writeFile(filename.filePath.replace('.kicad_sym', '.3dshapes') + path.sep + model3d.name + '.wrl', model3d.model3d));
-                                }
-                                props.snackbar.success(intl.formatMessage({ id: 'lib.save.success' }));*/
+                                props.snackbar.success(intl.formatMessage({ id: 'lib.save.success' }));
                             }
 
                         } catch (err) {
